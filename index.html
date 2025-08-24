@@ -1,0 +1,254 @@
+
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3-in-1 Productivity Dashboard - Elegant Purple</title>
+  <style>
+    /* Elegant light blue Gradient Background */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #9e87b8, #c5cad1);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: #f3f3f3;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .dashboard {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      text-align: center;
+      font-weight: 700;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+    }
+
+    /* Glassmorphic Boxes */
+    .box {
+      margin: 20px 0;
+      padding: 20px 25px;
+      border-radius: 15px;
+      background-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    #clock {
+      font-size: 2.5em;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    input[type="text"] {
+      padding: 12px 15px;
+      width: 70%;
+      margin-right: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      outline: none;
+      background-color: rgba(255,255,255,0.3);
+      color: #fff;
+      box-shadow: inset 1px 1px 5px rgba(0,0,0,0.2);
+      transition: background-color 0.3s;
+    }
+    input[type="text"]::placeholder {
+      color: #eee;
+      opacity: 0.7;
+    }
+    input[type="text"]:focus {
+      background-color: rgba(255,255,255,0.5);
+    }
+
+    button {
+      padding: 12px 20px;
+      cursor: pointer;
+      background-color: #8e54e9;
+      background-image: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1em;
+      box-shadow: 0 5px 15px rgba(101, 60, 229, 0.6);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-image: linear-gradient(45deg, #4b0db3, #1a55cc);
+      box-shadow: 0 8px 20px rgba(75, 13, 179, 0.8);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    li {
+      margin: 10px 0;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background-color 0.3s;
+    }
+    li:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .theme-toggle {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>🚀 3-in-1 Productivity Dashboard</h1>
+
+    <!-- Clock -->
+    <div class="box">
+      <h2>🕒 Current Time</h2>
+      <div id="clock">Loading...</div>
+    </div>
+
+    <!-- To-Do List -->
+    <div class="box">
+      <h2>✅ To-Do List</h2>
+      <input type="text" id="todo-input" placeholder="Add new task..." />
+      <button onclick="addTask()">Add</button>
+      <ul id="todo-list"></ul>
+    </div>
+
+    <!-- Quote -->
+    <div class="box">
+      <h2>💡 Daily Motivation</h2>
+      <p id="quote">Loading quote...</p>
+    </div>
+  </div>
+
+  <script>
+    // Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // To-Do List Functions
+    function addTask() {
+      const input = document.getElementById("todo-input");
+      const taskText = input.value.trim();
+      if (taskText !== "") {
+        const li = document.createElement("li");
+        li.textContent = taskText;
+        li.title = "Click to remove task";
+        li.onclick = () => {
+          li.remove();
+          saveTasks();
+        };
+        document.getElementById("todo-list").appendChild(li);
+        saveTasks();
+        input.value = "";
+      }
+    }
+
+    function saveTasks() {
+      const tasks = [];
+      document.querySelectorAll("#todo-list li").forEach(li => tasks.push(li.textContent));
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+      tasks.forEach(task => {
+        const li = document.createElement("li");
+        li.textContent = task;
+        li.title = "Click to remove task";
+        li.onclick = () => {
+          li.remove();
+          saveTasks();
+        };
+        document.getElementById("todo-list").appendChild(li);
+      });
+    }
+    loadTasks();
+
+    // Motivational Quotes Array (50)
+    const quotes = [
+      "“Believe in yourself and all that you are.”",
+      "“Your limitation—it's only your imagination.”",
+      "“Push yourself, because no one else is going to do it for you.”",
+      "“Great things never come from comfort zones.”",
+      "“Dream it. Wish it. Do it.”",
+      "“Success doesn’t just find you. You have to go out and get it.”",
+      "“The harder you work for something, the greater you’ll feel when you achieve it.”",
+      "“Don’t stop when you’re tired. Stop when you’re done.”",
+      "“Wake up with determination. Go to bed with satisfaction.”",
+      "“Do something today that your future self will thank you for.”",
+      "“Little things make big days.”",
+      "“It’s going to be hard, but hard does not mean impossible.”",
+      "“Don’t wait for opportunity. Create it.”",
+      "“Sometimes we’re tested not to show our weaknesses, but to discover our strengths.”",
+      "“The key to success is to focus on goals, not obstacles.”",
+      "“Dream bigger. Do bigger.”",
+      "“Don’t watch the clock; do what it does. Keep going.”",
+      "“Doubt kills more dreams than failure ever will.”",
+      "“Work hard in silence, let success make the noise.”",
+      "“Success is what comes after you stop making excuses.”",
+      "“The only place where success comes before work is in the dictionary.”",
+      "“Discipline is the bridge between goals and accomplishment.”",
+      "“Do not wait to strike till the iron is hot, but make it hot by striking.”",
+      "“Action is the foundational key to all success.”",
+      "“There are no shortcuts to any place worth going.”",
+      "“Hard work beats talent when talent doesn’t work hard.”",
+      "“Don’t count the days, make the days count.”",
+      "“It always seems impossible until it’s done.”",
+      "“Success usually comes to those who are too busy to be looking for it.”",
+      "“Stay positive, work hard, make it happen.”",
+      "“If not now, when?”",
+      "“Small progress is still progress.”",
+      "“You don’t have to be great to start, but you have to start to be great.”",
+      "“The best time to start was yesterday. The next best time is now.”",
+      "“Success isn’t always about greatness. It’s about consistency.”",
+      "“Winners are not afraid of losing. But losers are.”",
+      "“Don’t limit your challenges. Challenge your limits.”",
+      "“The secret of getting ahead is getting started.”",
+      "“If you get tired, learn to rest, not quit.”",
+      "“You are capable of amazing things.”",
+      "“Take the risk or lose the chance.”",
+      "“Every day is a second chance.”",
+      "“Difficult roads often lead to beautiful destinations.”",
+      "“You only fail when you stop trying.”",
+      "“Make it happen. Shock everyone.”",
+      "“Prove yourself to yourself, not others.”",
+      "“Strive for progress, not perfection.”",
+      "“Focus on being productive instead of busy.”",
+      "“Work until you no longer have to introduce yourself.”",
+      "“Be stronger than your excuses.”"
+    ];
+
+    function showQuote() {
+      const index = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").textContent = quotes[index];
+    }
+    showQuote();
+  </script>
+</body>
+</html>
